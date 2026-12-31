@@ -7,12 +7,11 @@ from pathlib import Path
 tz = ZoneInfo("Europe/Kyiv")
 now = datetime.now(tz)
 
-# Реальное текущее время Киева
-upload = now.isoformat(timespec="seconds")
+upload = now.replace(hour=0, minute=0, second=7, microsecond=0).isoformat()
 start = upload
-date_published = upload
+end = now.replace(hour=23, minute=59, second=55, microsecond=0).isoformat()
 
-# Видимая дата
+date_published = now.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
 visible_date = now.strftime("%d-%m-%Y, %H:%M")
 
 for path in Path(".").rglob("*"):
@@ -34,7 +33,10 @@ for path in Path(".").rglob("*"):
         f'"startDate": "{start}"', content
     )
 
-    # endDate не изменяем
+    content = re.sub(
+        r'"endDate"\s*:\s*"[^"]+"',
+        f'"endDate": "{end}"', content
+    )
 
     content = re.sub(
         r'"datePublished"\s*:\s*"[^"]+"',
