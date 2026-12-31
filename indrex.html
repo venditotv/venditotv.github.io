@@ -563,64 +563,84 @@ html,body,#root,.tw-root--hover{overflow-y:auto!important;height:auto!important;
     <link href="https://assets.twitch.tv/assets/core-df023b9b64ad3816cf01.css" rel="stylesheet" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/clips-main-7e9876adb201cded15f3.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/clips-main-f69367425612185a63fd.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/core-df023b9b64ad3816cf01.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/core-eab11cfdf134030ccc8f.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/minimal-8661c6d02acd247cfd8f.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/minimal-e493e53acd827796da8a.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.channel.components.channel-shell.components.chat-shell.components.chat-live-721a182f596a9e98f8db.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.channel.components.channel-shell.components.chat-shell.components.chat-live-a623b3a6f27c2dc0c6b8.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.channel.components.channel-shell.components.watch-page-track-1d7f6a7fcea401717638.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.directory-game-365852f94938b1e059fa.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.directory-game-d6f083fecd21441390e9.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.following-4223214672fab7f20f2d.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.following-76efc8fb541e6dba3ca9.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.front-324768e61be82ca01833.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.front-db36d8a747e56d774827.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.settings-0e1eb7526c6e933582b4.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.settings-c971229713b831dc6ee3.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.subs-8ae8c5ace02cab67caa5.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.subs-checkout.components.subs-checkout-page-30c0ab76c91fdf9e2524.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.subs-checkout.components.subs-checkout-page-399d61bbb27473ae0fbf.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.subs.components.subs-broadcaster-page-33488b02c2bb1a1bd107.css" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/pages.subs.components.subs-broadcaster-page-691c480cca357f10a86e.js" crossorigin="anonymous"><link rel="prefetch" href="https://assets.twitch.tv/assets/player-core-base-e21d7431ad5fa22e9890.js" crossorigin="anonymous"><div data-ad-curtain="placeholder" bis_skin_checked="1" style="visibility: hidden; pointer-events: none; position: static; margin: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px; font-size: 0px;"><div data-ad-curtain="container" bis_skin_checked="1" style="position: relative; width: 100%; height: 100%; contain: strict;"><div data-ad-curtain="decoy" bis_skin_checked="1" style="position: absolute; width: 1px; height: 1px; top: -9999px; left: -9999px; visibility: hidden;"></div><div data-ad-curtain="curtain" bis_skin_checked="1" style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0); z-index: 2147483647; pointer-events: auto; contain: paint;"></div></div></div><div data-ad-curtain="hidden-ad" bis_skin_checked="1" style="position: fixed; top: -9999px; left: -9999px; width: 1px; height: 1px; margin: 0px; padding: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden; clip: rect(0px, 0px, 0px, 0px); user-select: none; pointer-events: none; contain: strict;"><iframe src="https://s.amazon-adsystem.com/iui3?pid=a30f442a-e833-4300-a302-987199caf562" height="1" width="1" scrolling="no" frameborder="0" id="amznidpxl" bis_precise_ad="1" bis_size="{&quot;x&quot;:-9999,&quot;y&quot;:-9999,&quot;w&quot;:1,&quot;h&quot;:1,&quot;abs_x&quot;:-9999,&quot;abs_y&quot;:-9999}" bis_id="fr_wqrkhbngulkqu1ykjahgxg" bis_depth="0" bis_chainid="1"></iframe></div></body></html>
    <base href="https://twitch.tv" target="_blank">
 <style>
-  /* 1. Убираем невидимые слои поверх страницы, которые блокируют клики по ссылкам */
-  #twilight-modal-root,
-  .ReactModalPortal,
+  /* Убираем фиолетовый фон и нижний баннер регистрации */
+  .channel-root__scroll-area,
+  .tw-channel-root--offline,
+  [data-a-target="tw-accent-region"],
+  .tw-accent-region {
+    background: #0e0e10 !important;
+    background-color: #0e0e10 !important;
+  }
+
+  /* Прячем лишние остатки старого плеера и нижнюю плашку регистрации */
   .video-player__overlay,
   .video-player__default-player,
   .click-handler,
   .player-controls,
-  [data-a-target="player-overlay-click-handler"] {
+  [data-a-target="logged-out-user-banner"] {
     display: none !important;
-    pointer-events: none !important;
   }
 
-  /* 2. Возвращаем нормальную прокрутку и видимость всей странице */
-  html, body, #root, .tw-root--hover, main {
-    overflow: visible !important;
+  /* Делаем текст на темном фоне читаемым */
+  body, main {
+    background-color: #0e0e10 !important;
+    color: #efeff1 !important;
+    overflow-y: auto !important;
     height: auto !important;
-    pointer-events: auto !important;
   }
 
-  /* 3. Ставим плеер в центр страницы с жесткой высотой, чтобы не было сиреневого пятна */
-  .persistent-player {
-    position: relative !important;
-    top: 0 !important;
-    left: 0 !important;
-    transform: none !important;
+  /* Контейнер для рабочего плеера прямо над заголовком */
+  #custom-twitch-player-slot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 50;
+  }
+
+  #custom-twitch-player-slot iframe {
     width: 100% !important;
-    height: 540px !important;
-    min-height: 540px !important;
-    background: #000 !important;
-    z-index: 50 !important;
+    height: 100% !important;
+    border: none !important;
     display: block !important;
   }
 
-  [data-a-target="video-ref"],
-  [data-a-target="video-ref"] iframe {
-    position: relative !important;
-    width: 100% !important;
-    height: 540px !important;
-    display: block !important;
-    z-index: 55 !important;
-  }
-
-  /* 4. Поднимаем нижний блок с описанием и ссылками поверх всех фоновых слоев */
-  .channel-root__info,
-  .channel-info-content,
-  [data-target="channel-header-right"],
+  /* Поднимаем ссылки и кнопки поверх всех слоев */
   a, button {
     position: relative !important;
     z-index: 100 !important;
     pointer-events: auto !important;
   }
+</style>
 
-  /* Убираем лишний пустой отступ, который Twitch оставлял под старый плеер */
-  .channel-root__player,
-  .channel-root__player--offline {
-    height: 0 !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-</style> 
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Находим наш рабочий iframe и переносим его прямо над заголовком видео
+    const iframe = document.querySelector('iframe[src*="player.twitch.tv"]');
+    const titleEl = document.querySelector('h2, [data-a-target="stream-title"]');
+    
+    if (iframe && titleEl) {
+      const slot = document.createElement('div');
+      slot.id = 'custom-twitch-player-slot';
+      slot.appendChild(iframe);
+      // Вставляем плеер прямо перед блоком с заголовком и описанием
+      const infoBlock = titleEl.closest('.channel-info-content') || titleEl.parentElement;
+      infoBlock.parentElement.insertBefore(slot, infoBlock);
+    }
+
+    // 2. Прячем пустой старый контейнер плеера внизу
+    const oldPlayer = document.querySelector('.persistent-player');
+    if (oldPlayer) oldPlayer.style.display = 'none';
+
+    // 3. Делаем все текстовые ссылки http/https в описании кликабельными
+    document.querySelectorAll('p, span, div').forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes('http')) {
+        el.innerHTML = el.textContent.replace(
+          /(https?:\/\/[^\s]+)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer" style="color: #bf94ff; text-decoration: underline;">$1</a>'
+        );
+      }
+    });
+  });
+</script>
